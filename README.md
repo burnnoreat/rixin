@@ -41,8 +41,10 @@ gh api -X POST repos/<你的用户名>/rixin/pages -f source[branch]=main -f sou
 
 ```bash
 node tools/build.mjs --links
-git add -A && git commit -m "content: 更新" && git push
+node tools/publish.mjs "content: 更新"
 ```
+
+`tools/publish.mjs` 走 GitHub 的 Git Data API（`api.github.com`，国内直连通），只上传有变化的文件，不依赖 `github.com` 网页/git 通道（那条在国内不稳）。如果你开着代理、想用标准 git，也可以 `git add -A && git commit && git push`，效果一样。
 
 Pages 几十秒内生效。网址是 `https://<你的用户名>.github.io/rixin/`。`index.html` 里声明了不让搜索引擎收录（noindex），但拿到网址的人仍能直接打开——公开仓库的代价，内容里不要放个人信息。
 
