@@ -1,0 +1,50 @@
+/* 设计变量。整站只有纸、墨、一个信号色三样东西，新增样式先用这里的变量，不要另起颜色。 */
+:root {
+  color-scheme: light;
+
+  /* 纸：三层底色，越往下越深 */
+  --paper: #f4efe4;
+  --paper-2: #ece5d6;
+  --paper-3: #e2d9c6;
+
+  /* 墨：三级文字色，在纸底上的对比度分别是 15.1、8.6、5.0 */
+  --ink: #1c1a16;
+  --ink-2: #47433a;
+  --ink-3: #6b665a;
+
+  /* 细线 */
+  --rule: rgba(28, 26, 22, 0.22);
+  --rule-soft: rgba(28, 26, 22, 0.12);
+
+  /* 信号色：只给未读点、当前日期、选中项、匹配高亮、阅读进度 */
+  --signal: #a12f1f;
+
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC",
+    "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --fs-body: 17px;
+  --lh-body: 1.85;
+  --pad: 20px;
+  --wide: 1320px;
+  --read: 700px;
+
+  --mast-h: 60px;
+  --tab-h: 52px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-body: 18px;
+    --pad: 40px;
+    --mast-h: 76px;
+  }
+}
