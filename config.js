@@ -5,4 +5,5 @@ export const sync = {
   repo: "rixin-sync",
   file: "progress.json",
   branch: "main",
+  siteRepo: "rixin", // 公开的网站仓库（Pages 源）
 };

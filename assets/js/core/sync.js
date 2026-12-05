@@ -46,12 +46,15 @@ export function createSync() {
     for (const fn of listeners) fn(st);
   };
 
-  const url = () => `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.file)}`;
+  // 读的时候带一个一次性参数穿透 CDN 缓存：刚写完立刻读否则可能读到旧版本
+  const url = (read = false) =>
+    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(cfg.file)}` +
+    (read ? `?ref=${cfg.branch}&_=${Date.now()}` : "");
 
   async function api(method, body) {
     let res;
     try {
-      res = await fetch(url() + (method === "GET" ? `?ref=${cfg.branch}` : ""), {
+      res = await fetch(url(method === "GET"), {
         method,
         headers: {
           Authorization: `Bearer ${token}`,

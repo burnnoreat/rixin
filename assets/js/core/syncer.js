@@ -11,27 +11,36 @@ export function createSyncer({ sync, progress }) {
   let lastAuto = 0;
   let lastError = "";
 
-  async function cycle(retry = 0) {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  async function cycle() {
     if (!sync.signedIn || sync.state.status === "loading") return false;
     if (running) {
       again = true;
       return false;
     }
     running = true;
-    sync.setStatus("syncing");
     try {
-      const remote = await sync.pull();
-      if (remote) progress.merge(remote);
-      await sync.push(progress.state);
-      lastError = "";
-      sync.markSynced();
-      return true;
-    } catch (e) {
-      // 两台设备同时写：远端变了，重新拉一遍合并再传，最多重试两次
-      if ((e.status === 409 || e.message === "conflict") && retry < 2) {
-        running = false;
-        return cycle(retry + 1);
+      // 冲突（两台设备同时写）时重新「拉取→合并→上传」，最多三次，带退避
+      for (let attempt = 0; attempt < 3; attempt++) {
+        sync.setStatus("syncing");
+        const remote = await sync.pull();
+        if (remote) progress.merge(remote);
+        try {
+          await sync.push(progress.state);
+          lastError = "";
+          sync.markSynced();
+          return true;
+        } catch (e) {
+          if ((e.status === 409 || e.message === "conflict") && attempt < 2) {
+            await sleep(800 + attempt * 900);
+            continue;
+          }
+          throw e;
+        }
       }
+      return false;
+    } catch (e) {
       console.warn("[日新] 同步失败", e);
       lastError = sync.describe(e);
       sync.setStatus(navigator.onLine ? "error" : "offline", lastError);
