@@ -1,0 +1,309 @@
+/* ---------- 报头 ---------- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  padding-top: var(--safe-top);
+  view-transition-name: masthead;
+}
+
+/* 报头下的双线：粗线在上，细线在下 */
+.masthead::after {
+  content: "";
+  display: block;
+  height: 6px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+.masthead-in {
+  height: var(--mast-h);
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  margin-right: -0.08em;
+}
+
+.brand-latin {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-3);
+}
+
+.issue-line {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.issue-no {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* 期号每一位数字是一根竖着排的数字条，翻期时上下滚动 */
+.dg {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: -0.12em;
+  line-height: 1;
+}
+
+.dg-in {
+  display: block;
+  transition: transform var(--t-med) var(--ease);
+}
+
+.dg-in span {
+  display: block;
+  height: 1em;
+}
+
+.mast-actions {
+  display: flex;
+  gap: 2px;
+}
+
+.mast-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.mast-btn:hover,
+.mast-btn[aria-current="page"] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.mast-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mast-btn kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 5px;
+  border: 1px solid var(--rule);
+  color: var(--ink-3);
+}
+
+/* 我的：有未同步的改动或需要处理的状态时亮一个小点 */
+.mast-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.mast-dot.is-on {
+  opacity: 1;
+}
+
+/* 窄屏：报头只留刊名、期号和两个按钮，拉丁名和按键提示藏起来 */
+@media (max-width: 1023.98px) {
+  .mast-btn kbd {
+    display: none;
+  }
+
+  .masthead-in {
+    gap: 10px;
+  }
+
+  .mast-btn {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .brand-latin {
+    display: none;
+  }
+}
+
+@media (max-width: 379px) {
+  .mast-btn .mast-label {
+    display: none;
+  }
+}
+
+/* ---------- 主体 ---------- */
+.main {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 var(--pad) calc(var(--tab-h) + var(--safe-bottom) + 28px);
+  min-height: calc(100dvh - var(--mast-h) - 6px);
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding-bottom: 72px;
+  }
+}
+
+/* ---------- 底部标签栏（手机） ---------- */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  height: calc(var(--tab-h) + var(--safe-bottom));
+  padding: 0 6px var(--safe-bottom);
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  view-transition-name: tabbar;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  box-shadow: inset 0 0 0 0 var(--signal);
+  transition: color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+
+.tab svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tab.is-active {
+  color: var(--ink);
+  box-shadow: inset 0 3px 0 -1px var(--signal);
+}
+
+/* ---------- 阅读时的底部操作条（手机） ---------- */
+.readbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  height: calc(48px + var(--safe-bottom));
+  padding: 0 4px var(--safe-bottom);
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+}
+
+.readbar button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.readbar button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.readbar button.is-on {
+  color: var(--signal);
+}
+
+/* ---------- 阅读进度：报头下沿的一根线，随滚动变长 ---------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  z-index: 41;
+  background: transparent;
+  pointer-events: none;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+
+@media (min-width: 1024px) {
+  .tabbar,
+  .readbar {
+    display: none;
+  }
+}
+
+/* 文章页：底部换成操作条，顶部显示阅读进度 */
+body.is-reading .main {
+  padding-bottom: calc(48px + var(--safe-bottom) + 28px);
+}
+
+.progress {
+  opacity: 0;
+  transition: opacity var(--t-med) var(--ease);
+}
+
+body.is-reading .progress {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  body.is-reading .main {
+    padding-bottom: 72px;
+  }
+}

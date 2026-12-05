@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "pillars": [
+    { "slug": "ai", "name": "AI", "summary": "把 AI 用得更溜，做出东西，找到自己的位置" },
+    { "slug": "life", "name": "生活", "summary": "吃得清醒，睡得够，想得明白" }
+  ],
+  "tracks": [
+    { "slug": "ai-craft", "no": "01", "pillar": "ai", "name": "AI 用法", "summary": "工具、插件、提示词和工作流，让 AI 真正替你干活" },
+    { "slug": "ai-build", "no": "02", "pillar": "ai", "name": "做出作品", "summary": "从一个想法到一个能拿得出手的东西" },
+    { "slug": "ai-income", "no": "03", "pillar": "ai", "name": "AI 变现", "summary": "大学生能上手的路径，以及要避开的坑" },
+    { "slug": "ai-edge", "no": "04", "pillar": "ai", "name": "时代竞争力", "summary": "专业、学习和职业，怎样不被落下" },
+    { "slug": "eat", "no": "05", "pillar": "life", "name": "饮食与精力", "summary": "吃、睡、动，把一天的精力管好" },
+    { "slug": "living", "no": "06", "pillar": "life", "name": "生活理念", "summary": "把日子过清楚的方法" },
+    { "slug": "thinking", "no": "07", "pillar": "life", "name": "思维方式", "summary": "看问题的方式，决定你看到什么" }
+  ]
+}
