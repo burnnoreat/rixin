@@ -18,7 +18,7 @@ node tools/serve.mjs
 
 **定时更新（已启用）**
 
-- 每晚 23:00：自动写 3 篇日期为第二天的文章，按 `docs/daily-update.md` 的标准自查自改到校验通过，然后 `git` 提交并推送；GitHub Pages 自动上线。
+- 每晚 23:00：自动写 4 篇日期为第二天的文章，按 `docs/daily-update.md` 的标准自查自改到校验通过，然后 `node tools/publish.mjs "nightly: …"` 发布（走 Git Data API，不依赖 github.com 网页/git）；GitHub Pages 自动上线。信源国内外都看（清单在 `docs/sources.json`：IEEE Spectrum、Our World in Data、EIA、arXiv、Nature、Simon Willison、Lilian Weng、Chip Huyen、DeepMind、Anthropic、OpenAI、MIT Tech Review 等），选题优先贴读者的专业（电气/新能源）和校园生活。
 - 网站只露出「日期已经到了」的内容，所以明天那一期今晚看不到、明天自动出现，不需要早上再发一次。
 
 在 ZCode 自动化页可以查看、暂停、删除这个任务。某晚失败时网站保持前一天内容，不会坏。

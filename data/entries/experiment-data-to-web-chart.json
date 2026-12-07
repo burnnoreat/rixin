@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "experiment-data-to-web-chart",
+  "title": "把实验数据变成一张能交互的网页图",
+  "deck": "示波器或记录仪导出的 CSV，可以变成一张能缩放、能悬停看数值、能对比多条曲线的网页图。清洗、画图、发布三步。",
+  "track": "ai-build",
+  "level": "进阶",
+  "published": "2026-12-08",
+  "updated": "2026-12-08",
+  "freshness": {
+    "kind": "evergreen",
+    "reviewBy": "2027-06-01"
+  },
+  "tools": [
+    "ECharts",
+    "GitHub Pages"
+  ],
+  "tags": [
+    "实验数据",
+    "可视化",
+    "网页发布",
+    "作品集"
+  ],
+  "blocks": [
+    {
+      "type": "brief",
+      "what": "把你测过的一组实验数据做成一个单页网页：曲线能缩放、悬停能看数值、多个工况能对比。工具只用两样：ECharts 画图，GitHub Pages 发布。",
+      "why": "报告里的静态截图放大就糊；网页上读图的人能自己缩到关心的那一段。对课程设计和建模比赛，这是一件能点开的作品。",
+      "how": "数据清洗成两列 CSV；照 ECharts 官方手册的快速上手画出第一版；把整个文件夹用 GitHub Pages 发出去。"
+    },
+    {
+      "type": "h",
+      "text": "第一步：把数据洗成两列"
+    },
+    {
+      "type": "p",
+      "text": "一行一个点：时间、数值；多个工况就多加几列或分成几个文件。删掉表头残缺和明显飞点（比邻近点大一个量级、又没有物理原因的）的行，但原始文件另存一份——清洗是清洗，不要覆盖原件。"
+    },
+    {
+      "type": "h",
+      "text": "第二步：用 ECharts 画第一版"
+    },
+    {
+      "type": "p",
+      "text": "官方手册的快速上手路径很短：引入 ECharts 文件（手册以从 CDN 引入为例），页面上留一个 div 容器，然后两句——echarts.init 初始化、setOption 把数据传进去。缩放（dataZoom）和多曲线图例都是 setOption 里的配置项，用到再查手册。"
+    },
+    {
+      "type": "h",
+      "text": "第三步：把文件夹发出去"
+    },
+    {
+      "type": "p",
+      "text": "整个文件夹（index.html、数据、ECharts 文件）传成一个 GitHub 仓库，在 Settings 里打开 Pages、发布源选主分支。GitHub 官方文档说改动最长 10 分钟生效，网址是你的用户名.github.io/仓库名/。"
+    },
+    {
+      "type": "steps",
+      "title": "发布前三个检查",
+      "items": [
+        {
+          "text": "用手机流量打开一次。",
+          "detail": "打不开或半屏空白，等于没发。手机屏幕窄，顺便看看图例挤不挤。"
+        },
+        {
+          "text": "页面上写清数据口径。",
+          "detail": "仪器型号、采样间隔、清洗时删了什么，各一句话。读图的人第一件事就是找这些。"
+        },
+        {
+          "text": "留一个原始 CSV 的下载链接。",
+          "detail": "想复核的人自己拿数据。这一行链接比任何「数据真实」的保证都有用。"
+        }
+      ]
+    },
+    {
+      "type": "template",
+      "title": "让 AI 帮你写图表说明",
+      "body": "我有一组实验数据要做成网页图表，请帮我写页面上的说明文字。\n\n实验内容：{{实验内容}}\n数据口径：{{数据口径}}\n我想让读者看到的一点：{{结论}}\n\n要求：\n- 三段以内，每段不超过三句。\n- 只写我给的信息，缺的地方用【缺】标出。\n- 不用形容词堆砌，数字带单位。",
+      "vars": [
+        {
+          "name": "实验内容",
+          "hint": "什么课、测了什么",
+          "sample": "电力电子课程设计，Buck 变换器负载突变时的输出电压"
+        },
+        {
+          "name": "数据口径",
+          "hint": "仪器、采样、清洗",
+          "sample": "示波器 10 ms/格导出，采样间隔 2 ms，删去 3 个飞点"
+        },
+        {
+          "name": "结论",
+          "hint": "最想让人看到的一点",
+          "sample": "加补偿网络后电压跌落从 4 V 减到 1.2 V"
+        }
+      ],
+      "note": "说明文字自己逐句核对后再用；AI 写的数字必须和你 CSV 里的一致。"
+    },
+    {
+      "type": "note",
+      "label": "提醒",
+      "text": "ECharts 的配置项名字区分大小写。setOption 不生效时，先对照手册查配置项名字抄错没有。"
+    }
+  ],
+  "takeaways": [
+    "两列 CSV + init + setOption，第一版图半小时内能出来。",
+    "原始文件另存，清洗不覆盖；页面上写清口径。",
+    "发布前用手机流量开一次，留原始数据下载链接。"
+  ],
+  "actions": [
+    "挑一组手头实验数据，洗成两列 CSV 存好。",
+    "照 ECharts 手册画出第一版折线图，先不管好看。"
+  ],
+  "sources": [
+    {
+      "title": "ECharts 中文手册 · 快速上手",
+      "url": "https://echarts.apache.org/handbook/zh/get-started/",
+      "publisher": "Apache ECharts 官方手册"
+    },
+    {
+      "title": "GitHub Pages documentation",
+      "url": "https://docs.github.com/en/pages",
+      "publisher": "GitHub 官方文档"
+    }
+  ],
+  "related": [
+    "coursework-to-portfolio",
+    "ai-for-major-courses",
+    "reading-energy-charts"
+  ]
+}
