@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "what-agents-actually-do",
+  "title": "Agent 在后台到底在忙什么",
+  "deck": "工具、记忆、规划三件事，构成 AI 编程工具嘴里说的「Agent」。看懂它，跑偏时你知道该打断哪一步。",
+  "track": "ai-craft",
+  "level": "进阶",
+  "published": "2026-12-09",
+  "updated": "2026-12-09",
+  "freshness": {
+    "kind": "evergreen",
+    "reviewBy": "2027-06-01"
+  },
+  "tools": [
+    "TRAE",
+    "Qoder CN"
+  ],
+  "tags": [
+    "Agent",
+    "AI 编程",
+    "工具",
+    "排错"
+  ],
+  "blocks": [
+    {
+      "type": "brief",
+      "what": "Lilian Weng 在一篇长文里把 LLM Agent 拆成三块：工具使用（Tool Use）、记忆（Memory）、规划（Planning，含拆子目标与自我反思）。",
+      "why": "用 TRAE、Qoder 这类编程 Agent 时，它「跑偏」的位置几乎都落在这三块之一：选错工具、忘了约束、没把任务拆开。",
+      "how": "跑偏时按三模块诊断：没做你要的＝规划问题；改错文件＝工具问题；忘了前面说的＝记忆问题。缺哪块补哪块。"
+    },
+    {
+      "type": "h",
+      "text": "工具：它的手"
+    },
+    {
+      "type": "p",
+      "text": "Weng 的写法是：给 LLM 配上外部工具，它就能做超出自身参数的事。落到编程 Agent 上，工具就是它能调的那些函数：读写文件、跑命令、开浏览器预览。TRAE 工具面板里的「代码变更」「浏览器」都属于这一层——它不是在「想」代码，是在调工具改代码。"
+    },
+    {
+      "type": "h",
+      "text": "记忆：它记得什么、忘什么"
+    },
+    {
+      "type": "p",
+      "text": "文里把短期记忆对应到上下文学习（in-context learning）：你这轮对话里说的一切都在其中；长期记忆则是跨会话的外部存储。这就解释了常见现象——新开会话时，上一会话交代过的背景等于没说过，因为它没进长期记忆。"
+    },
+    {
+      "type": "h",
+      "text": "规划：它怎么拆任务"
+    },
+    {
+      "type": "p",
+      "text": "规划模块做两件事：把大任务拆成可管理的子目标（subgoal decomposition），以及对过去的行动自我批评、自我修正（reflection）。你一次丢给它一整件事，它会自己拆，也可能拆错；你把拆法给它，它执行得稳得多。"
+    },
+    {
+      "type": "steps",
+      "title": "跑偏时按三模块检查",
+      "items": [
+        {
+          "text": "先看规划。",
+          "detail": "它做的是不是你要的？方向错了就别修细节：重述目标和限制，让它先列步骤、你确认后再动手。"
+        },
+        {
+          "text": "再看工具。",
+          "detail": "它改了哪些文件、跑了哪些命令？改错地方就收窄范围：这一轮只允许动某个文件，别的先别碰。"
+        },
+        {
+          "text": "最后看记忆。",
+          "detail": "它是不是忘了约束？把关键约束写在每轮消息的开头，别指望它记得三轮之前说过的话。"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "label": "提醒",
+      "text": "三模块是 Weng 的组织方式，不是官方标准。拿它当排错地图用，别当定义背。"
+    },
+    {
+      "type": "compare",
+      "title": "同一轮跑偏的两种应对",
+      "before": {
+        "label": "继续点「继续」",
+        "items": [
+          "方向错了还在加细节，五轮后代码看不懂。",
+          "回退到上一版，重来，又跑偏。",
+          "最后自己手写比用它快。"
+        ]
+      },
+      "after": {
+        "label": "按三模块打断",
+        "items": [
+          "先看规划：让它列步骤，第二步就否掉。",
+          "重述目标并限制只改一个文件。",
+          "第三轮得到能验收的结果。"
+        ]
+      }
+    }
+  ],
+  "takeaways": [
+    "Agent = 工具 + 记忆 + 规划；跑偏的位置都在这三块里。",
+    "新会话没有旧记忆：关键约束每轮都要重写一遍。",
+    "把拆法给它，比让它自己拆稳得多。"
+  ],
+  "actions": [
+    "下次用编程 Agent 前，先让它列步骤给你确认，再让它动手。",
+    "把它上次跑偏的一次经历，按三模块写出原因各一行。"
+  ],
+  "sources": [
+    {
+      "title": "LLM Powered Autonomous Agents",
+      "url": "https://lilianweng.github.io/posts/2023-06-23-agent/",
+      "publisher": "Lilian Weng 博客"
+    },
+    {
+      "title": "工具面板（SOLO 模式）",
+      "url": "https://docs.trae.cn/ide_tool-panel",
+      "publisher": "TRAE 官方文档"
+    }
+  ],
+  "related": [
+    "first-ai-coding-agent",
+    "ai-for-major-courses",
+    "verify-ai-answers"
+  ],
+  "lead": true
+}
