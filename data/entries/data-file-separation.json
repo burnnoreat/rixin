@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "data-file-separation",
+  "title": "数据单独放一个文件：更新网页只换一处",
+  "deck": "把数据写死在页面里，每次更新都要动 HTML；放进数据文件，更新就只换一个文件。先分离，再发布。",
+  "track": "ai-build",
+  "level": "进阶",
+  "published": "2026-12-14",
+  "updated": "2026-12-14",
+  "freshness": {
+    "kind": "evergreen",
+    "reviewBy": "2027-06-01"
+  },
+  "tools": [
+    "ECharts"
+  ],
+  "tags": [
+    "网页维护",
+    "数据文件",
+    "发布",
+    "实验数据"
+  ],
+  "blocks": [
+    {
+      "type": "brief",
+      "what": "把网页的「展示」和「数据」分开：数据放进 data.js 或同目录的 JSON，页面运行时读它；更新数据＝换一个文件再发布，HTML 和图表配置都不动。",
+      "why": "实验页和社团页最常见的维护死法：数据散在四份配置里，第二次更新漏改一处，两张图对不上，还得逐行找。",
+      "how": "数据挪进单一文件（时间数组加每工况一个数组）；页面改成读文件；页首留一行「数据更新于某日」。"
+    },
+    {
+      "type": "h",
+      "text": "数据文件的三种写法"
+    },
+    {
+      "type": "p",
+      "text": "最省事是 data.js：里面写 window.DATA = {…}，页面用 script 引入，不用 fetch，本地双击打开也能跑。更规范是 data.json 加 fetch：注意 fetch 本地 JSON 需要服务器环境——GitHub Pages 就是服务器，但本地双击打开会报错。第三种是 CSV 放同目录、页面解析：适合数据直接从仪器导出、不想手工转格式的情况。"
+    },
+    {
+      "type": "h",
+      "text": "页首一行：数据更新于哪天"
+    },
+    {
+      "type": "p",
+      "text": "页面顶部写一行：数据更新于某月某日，来源是哪次导出。读的人第一问永远是「这是新的吗」，页面上答掉，省三轮聊天。顺便把更新动作写进自己的流程：换文件、自查一遍、发布——三步，不碰 HTML。"
+    },
+    {
+      "type": "steps",
+      "title": "换数据三步",
+      "items": [
+        {
+          "text": "换文件，不碰页面。",
+          "detail": "只改 data.js 或 data.json。如果发现自己要动 HTML，说明分离没做干净，回去把漏出去的数据收回来。"
+        },
+        {
+          "text": "换完自己开一遍。",
+          "detail": "看三样：曲线条数对不对、单位对不对、页首日期行更新没有。三样都对再发布。"
+        },
+        {
+          "text": "发布并留痕。",
+          "detail": "在发布说明或文件名里记一句换的是哪批数据。半年后回看，你知道每条曲线来自哪次导出。"
+        }
+      ]
+    },
+    {
+      "type": "note",
+      "label": "提醒",
+      "text": "fetch 读 JSON 的写法，本地双击打开会因浏览器安全策略报错；验证一律在 Pages 或本地服务器上做。"
+    },
+    {
+      "type": "compare",
+      "title": "同一份新数据的两种更新",
+      "before": {
+        "label": "数据写在页面里",
+        "items": [
+          "四份配置各改一遍，漏了图例那份。",
+          "两张图一个新一批一个旧一批，被同学问穿。",
+          "回滚时不知道哪行是新的。"
+        ]
+      },
+      "after": {
+        "label": "数据在单独文件",
+        "items": [
+          "只换 data.js，一页没动。",
+          "自查三样通过后发布，页首日期同步更新。",
+          "上批数据还在旧文件里，回滚就是换回去。"
+        ]
+      }
+    }
+  ],
+  "takeaways": [
+    "展示与数据分离：更新只换一个文件，不碰 HTML。",
+    "data.js 双击可跑，data.json 需要服务器（Pages 就是）。",
+    "页首写数据更新日期；换数据三步：换、自查、留痕。"
+  ],
+  "actions": [
+    "把现有图表页里的数据抽成 data.js，页面改读它。",
+    "给页首加一行「数据更新于」，从今天这批写起。"
+  ],
+  "sources": [
+    {
+      "title": "GitHub Pages documentation",
+      "url": "https://docs.github.com/en/pages",
+      "publisher": "GitHub 官方文档"
+    },
+    {
+      "title": "ECharts 中文手册 · 快速上手",
+      "url": "https://echarts.apache.org/handbook/zh/get-started/",
+      "publisher": "Apache ECharts 官方手册"
+    }
+  ],
+  "related": [
+    "one-page-multi-chart",
+    "experiment-data-to-web-chart",
+    "build-your-update-radar"
+  ]
+}
