@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "first-github-pages-site",
+  "title": "把作业放上互联网：第一个 GitHub Pages",
+  "deck": "GitHub Pages 能把仓库里的 index.html 变成一个网址。免费账户仓库必须公开、只放静态文件——这两条限制恰好适合作业演示页。",
+  "track": "ai-build",
+  "level": "入门",
+  "published": "2026-12-17",
+  "updated": "2026-12-17",
+  "freshness": {
+    "kind": "evergreen",
+    "reviewBy": "2027-06-01"
+  },
+  "tools": [
+    "GitHub"
+  ],
+  "tags": [
+    "GitHub Pages",
+    "部署",
+    "静态网页",
+    "作品"
+  ],
+  "blocks": [
+    {
+      "type": "brief",
+      "what": "GitHub Pages 是 GitHub 自带的静态网页托管：把发布源指向仓库的某个分支和文件夹，入口文件就会变成一个公开网址。",
+      "why": "用 AI 做出来的网页躺在电脑里只是文件；挂到线上才是链接，能发进社团群、能写进简历、能让别人用手机打开。",
+      "how": "四步：建公开仓库、把 index.html 放顶层、在设置里开启 Pages 选分支、访问「用户名.github.io/仓库名/」。"
+    },
+    {
+      "type": "h",
+      "text": "两条限制，先读懂再上传"
+    },
+    {
+      "type": "p",
+      "text": "官方文档第一条：使用 GitHub Free 账户时，仓库必须是公开的（原文 the repository must be public），页面也是任何人都能访问的。所以上传前先清一遍：姓名、学号、手机号、没公开的数据，一个都不要带上去。第二条：Pages 不支持 PHP、Ruby、Python 这类服务端语言，只放静态文件。听着像缺陷，其实是匹配——AI 编程工具产出的就是 HTML、CSS、JS，正好是它要的形态。"
+    },
+    {
+      "type": "h",
+      "text": "四步上线"
+    },
+    {
+      "type": "steps",
+      "title": "从文件到网址",
+      "items": [
+        {
+          "text": "新建一个公开仓库。",
+          "detail": "名字随意，比如 circuit-demo。仓库公开是免费账户的前提，先想好里面放什么。"
+        },
+        {
+          "text": "把页面文件传到仓库顶层。",
+          "detail": "入口文件必须叫 index.html，且放在所选发布文件夹的顶层——套一层子文件夹，网址就找不到它。"
+        },
+        {
+          "text": "在 Settings 的 Pages 里选发布源。",
+          "detail": "选「从分支发布」，指定分支和文件夹（常用 main 分支的根目录），保存。"
+        },
+        {
+          "text": "等构建完成，打开网址。",
+          "detail": "地址是 https://用户名.github.io/仓库名/。第一次构建要等几分钟，之后每次改动会自动重新发布。"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "一个名为 .nojekyll 的开关"
+    },
+    {
+      "type": "p",
+      "text": "从分支发布时，GitHub 默认用 Jekyll（一个静态站点生成器）处理你的文件。纯手写的静态页面不需要它，官方给的办法是在仓库里建一个名为 .nojekyll 的空文件，把 Jekyll 关掉。「日新」这个网站本身就跑在 GitHub Pages 上，根目录里就有这个文件——你正在读的这页，就是这套流程的成品。"
+    },
+    {
+      "type": "note",
+      "label": "提醒",
+      "text": "上线即公开：仓库和页面任何人都能访问、可能被搜索引擎收录。传之前查一遍个人信息和未公开数据。"
+    },
+    {
+      "type": "compare",
+      "title": "同一个页面的两种结局",
+      "before": {
+        "label": "留在电脑里",
+        "items": [
+          "文件夹越攒越多，半年后想不起哪个是最终版。",
+          "社团要演示，当场拷 U 盘、找插线板。",
+          "简历上写「做过网页」，没有一个能点开的链接。"
+        ]
+      },
+      "after": {
+        "label": "挂上 Pages",
+        "items": [
+          "一个固定网址，改动推上去就自动更新。",
+          "演示时发个链接，手机电脑都能开。",
+          "简历里的作品栏，是一行可以点开的地址。"
+        ]
+      }
+    }
+  ],
+  "takeaways": [
+    "免费账户两条限制：仓库必须公开、只放静态文件。",
+    "四步上线：建仓库、index.html 放顶层、开 Pages 选分支、访问网址。",
+    "纯静态页加一个 .nojekyll 空文件，关掉默认的 Jekyll。"
+  ],
+  "actions": [
+    "翻出一个最近用 AI 做的页面，按四步把它挂上线。",
+    "把网址发到手机上打开一次，检查排版有没有跑。"
+  ],
+  "sources": [
+    {
+      "title": "Creating a GitHub Pages site",
+      "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+      "publisher": "GitHub 官方文档"
+    }
+  ],
+  "related": [
+    "first-ai-coding-agent",
+    "club-page-three-rounds",
+    "data-file-separation",
+    "coursework-to-portfolio"
+  ]
+}
